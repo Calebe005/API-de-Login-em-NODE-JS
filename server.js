@@ -11,6 +11,7 @@ Criar uma rota de accesso privado com JWT
 */ 
 import express from "express";
 import dotenv from "dotenv";
+import cors from "cors";
 
 import {connect}  from "./src/connect.js" 
 
@@ -24,7 +25,7 @@ dotenv.config();
 const app = express();
 
 connect();
-
+app.use(cors());
 app.use(express.json());
 
 app.use("/cadastro", rt_cadastro); // Rota de cadastro
